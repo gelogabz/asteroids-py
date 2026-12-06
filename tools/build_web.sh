@@ -30,6 +30,8 @@ rm -rf "$ROOT/build/web"
 mv "$STAGE/build/web" "$ROOT/build/web"
 rm -rf "$STAGE"
 
+python3 "$ROOT/tools/fit_canvas.py" "$ROOT/build/web/index.html"
+
 echo
 echo "Done. Serve it locally with:  ./tools/serve_web.sh"
 echo "Then open http://127.0.0.1:8000   (127.0.0.1, not localhost)"

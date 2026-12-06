@@ -80,7 +80,10 @@ uv sync
 > pygbag's own dev server with `uv run pygbag .`.
 
 The bundle is small (about 360 KB); CPython and the pygame wheel load from
-pygbag's public CDN on first run.
+pygbag's public CDN on first run. The canvas is capped to a centred 16:9 box by
+`tools/fit_canvas.py`, which `build_web.sh` runs after pygbag (the CI workflow
+runs it too) — pygbag's default template otherwise stretches the game to the
+whole window.
 
 ### Deploy on GitHub Pages
 
@@ -123,7 +126,7 @@ background.py      precomputed gradient + three-layer parallax starfield
 hud.py             HUD, title, pause and game-over cards
 assets.py          cached font loading
 audio.py           optional sound effects (no-op if files are missing)
-tools/             build_web.sh, capture.py, make_sfx.py, shoot_web.cjs
+tools/             build_web.sh, serve_web.sh, fit_canvas.py, capture.py, make_sfx.py, shoot_web.cjs
 tests/             unit tests for the pure logic
 ```
 
