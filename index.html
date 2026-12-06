@@ -286,6 +286,32 @@ function show_infobox() {
 
     <script src="https://pygame-web.github.io/cdn/0.9.3//browserfs.min.js"></script>
 
+    <style id="fit-canvas">
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            /* !important beats the inline gray pygbag sets at runtime */
+            background: #060911 !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        /* loading text sits above the canvas */
+        #transfer { position: fixed; top: 14px; left: 0; right: 0; z-index: 20; }
+        #status, #progress { font-family: system-ui, sans-serif; }
+        #status { color: #8fb4d6; }
+        /* 16:9 box, capped at 1280px wide and the viewport height, centred */
+        #canvas {
+            position: static !important;
+            inset: auto !important;
+            width: min(1280px, 100vw, 177.78vh) !important;
+            height: auto !important;
+            aspect-ratio: 16 / 9;
+            background: #060911;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+    </style>
 </head>
 
 <body>
