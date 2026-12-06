@@ -1,0 +1,131 @@
+# Deep Field
+
+A vector Asteroids game — warm ivory line-art on graded deep space, with waves,
+lives, particle debris and a persistent best score. Runs on the desktop with
+pygame and in the browser with pygbag (WebAssembly), from the same code.
+
+![Gameplay](docs/screenshots/gameplay.png)
+
+## What it does
+
+- **Fly and fight** — thrust, turn, brake and fire, all with momentum and drag, so the ship drifts like a body in space rather than a cursor.
+- **Waves** — clear the field and the next one arrives faster: more rocks, quicker spawns, higher speeds. Every cleared field pays a bonus.
+- **Rocks that shatter** — a hit splits a rock into two smaller, faster ones; the smallest rocks disappear. Three sizes, each worth more as it shrinks.
+- **Lives and shield** — three ships. A collision costs one life; the respawned ship blinks through a few seconds of invulnerability so you are not killed on arrival.
+- **Screen shake and debris** — collisions kick the camera and spray line particles tinted by the rock that broke, so hits read instantly.
+- **Attract, pause, game over** — a title card with the controls, `Esc` to pause, and a game-over card showing the run's score against your best.
+- **Best score persists** — written to `highscore.txt` on the desktop; kept in memory in the browser, where the sandbox has no file to write.
+
+Rocks are drawn as irregular line polygons, not circles, and spin as they drift. Size maps to meaning: cyan is the smallest and most valuable, amber the middle, ivory the largest.
+
+## Stack
+
+| Layer | Choice |
+|---|---|
+| Language | Python 3.13 |
+| Runtime | pygame 2.6 (desktop), pygbag 0.9 → CPython 3.12 / WebAssembly (browser) |
+| Type | Marcellus (titles), JetBrains Mono (telemetry) — both OFL, bundled |
+| Sound | Six generated Ogg/Opus effects (`tools/make_sfx.py`) |
+| Tests | `unittest` — 10 tests |
+| Tooling | uv for the environment, ffmpeg for audio encoding |
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Title](docs/screenshots/title.png) | ![Game over](docs/screenshots/game-over.png) |
+| Title card, over the live starfield | End of a run, with the best score |
+
+The same build, running in a browser from the WebAssembly bundle:
+
+![In the browser](docs/screenshots/browser.png)
+
+## Design notes
+
+The direction is a *celestial plot*: the object lines of an arcade cabinet drawn
+by a plotter, on a graded deep field rather than flat black. One idea carries the
+look — the parallax starfield behind everything — and the rest stays quiet: thin
+outlines, no fills, no glow filters.
+
+The palette is four colours with jobs. Ivory (`#EEE6D6`) is line-art and text,
+amber (`#E9A63F`) is score and mid rocks, cyan (`#76D9D2`) is shots and the
+smallest rocks, and coral (`#E4624C`) is reserved for danger — the largest rock
+and the game-over word. Marcellus, an inscription serif, carries the title;
+JetBrains Mono carries every number, because score and wave want tabular figures.
+
+## Running it
+
+Desktop:
+
+```sh
+uv sync
+uv run python main.py
+```
+
+Browser (Python → WebAssembly). `build_web.sh` stages only the game files, builds
+with pygbag, and leaves the result in `build/web`:
+
+```sh
+uv sync
+./tools/build_web.sh
+python3 -m http.server 8000 --directory build/web
+# open http://localhost:8000
+```
+
+The bundle is small (about 360 KB); the Python runtime and pygame wheel load from
+pygbag's public CDN. On a real domain it fetches from that CDN; only on
+`localhost` does it look for a local pygbag dev server. A GitHub Actions workflow
+at `.github/workflows/pygbag.yml` builds and publishes to `gh-pages` on demand.
+
+Tests and screenshots:
+
+```sh
+uv run python -m unittest discover -s tests   # game logic
+uv run python tools/capture.py                # regenerate docs/screenshots
+uv run python tools/make_sfx.py               # regenerate assets/sfx (needs ffmpeg)
+```
+
+Controls:
+
+```
+A / D or ← / →   turn
+W or ↑           thrust        S or ↓   brake
+SPACE            fire          ESC      pause
+M                mute          SPACE    start / restart
+```
+
+## Layout
+
+```
+main.py            async entry (pygbag-compatible); also `python main.py`
+game.py            state machine, collision, scoring, waves, rendering
+constants.py       palette and every tunable number
+player.py          ship: rotation, thrust, drag, shooting, invulnerability
+asteroid.py        irregular rocks that split into smaller rocks
+asteroidfield.py   edge spawning and per-wave pacing
+shot.py            bullets with lifetime and trail
+particles.py       explosion debris and engine thrust
+background.py      precomputed gradient + three-layer parallax starfield
+hud.py             HUD, title, pause and game-over cards
+assets.py          cached font loading
+audio.py           optional sound effects (no-op if files are missing)
+tools/             build_web.sh, capture.py, make_sfx.py, shoot_web.cjs
+tests/             unit tests for the pure logic
+```
+
+The simulation is decoupled from the keyboard: `Player.update` takes a `Controls`
+dataclass, so the tests drive the ship without a display. Rendering draws to an
+offscreen canvas that is blitted at a small offset while the screen shake is
+active.
+
+## Notes
+
+- **Generated assets are committed.** The fonts are original OFL files; the six
+  sound effects are synthesised by `tools/make_sfx.py` and encoded to Ogg/Opus
+  with ffmpeg, so the repo ships no binary blobs beyond those small files.
+- **Sound is best-effort.** `audio.py` loads each effect only if the mixer is
+  live and the file is present; missing audio never crashes the game.
+- **The web build is the desktop game.** There is one code path; `main.py` is an
+  async loop, which the desktop and the browser both run.
+- **No sprite sheets.** Everything is drawn with `pygame.draw`, which keeps the
+  visual language consistent and the repo text-only.

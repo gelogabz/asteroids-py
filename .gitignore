@@ -5,7 +5,12 @@ build/
 dist/
 wheels/
 *.egg-info
-game_state.jsonl
 
 # Virtual environments
 .venv
+
+# Runtime artifacts
+highscore.txt
+
+# pygbag web build output
+/build/web/
