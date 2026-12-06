@@ -31,5 +31,6 @@ mv "$STAGE/build/web" "$ROOT/build/web"
 rm -rf "$STAGE"
 
 echo
-echo "Done. Serve it with:  python3 -m http.server 8000 --directory build/web"
-echo "Then open http://localhost:8000"
+echo "Done. Serve it locally with:  ./tools/serve_web.sh"
+echo "Then open http://127.0.0.1:8000   (127.0.0.1, not localhost)"
+echo "Or push this repo and run the GitHub Actions workflow to publish to GitHub Pages."

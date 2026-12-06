@@ -4,6 +4,8 @@ A vector Asteroids game — warm ivory line-art on graded deep space, with waves
 lives, particle debris and a persistent best score. Runs on the desktop with
 pygame and in the browser with pygbag (WebAssembly), from the same code.
 
+**▶ [Play in your browser](https://gelogabz.github.io/asteroids-py/)** — no install, no terminal.
+
 ![Gameplay](docs/screenshots/gameplay.png)
 
 ## What it does
@@ -62,20 +64,32 @@ uv sync
 uv run python main.py
 ```
 
-Browser (Python → WebAssembly). `build_web.sh` stages only the game files, builds
-with pygbag, and leaves the result in `build/web`:
+Play it in a browser (Python → WebAssembly). `build_web.sh` stages only the game
+files, builds with pygbag, and leaves the result in `build/web`:
 
 ```sh
 uv sync
 ./tools/build_web.sh
-python3 -m http.server 8000 --directory build/web
-# open http://localhost:8000
+./tools/serve_web.sh          # then open http://127.0.0.1:8000
 ```
 
-The bundle is small (about 360 KB); the Python runtime and pygame wheel load from
-pygbag's public CDN. On a real domain it fetches from that CDN; only on
-`localhost` does it look for a local pygbag dev server. A GitHub Actions workflow
-at `.github/workflows/pygbag.yml` builds and publishes to `gh-pages` on demand.
+> **Use `127.0.0.1`, not `localhost`.** pygbag's loader rewrites its CDN to the
+> local server only when the hostname is exactly `localhost`, which makes the page
+> wait for files that are not there — it looks frozen. Any other hostname uses
+> pygbag's public CDN, which is also why GitHub Pages works. Alternatively run
+> pygbag's own dev server with `uv run pygbag .`.
+
+The bundle is small (about 360 KB); CPython and the pygame wheel load from
+pygbag's public CDN on first run.
+
+### Deploy on GitHub Pages
+
+The workflow at `.github/workflows/pygbag.yml` builds the bundle and publishes it
+to the `gh-pages` branch. Push this repo to GitHub, let the **pygbag_build**
+action run (or trigger it from Actions → pygbag_build → Run workflow), then set
+**Settings → Pages → Build and deployment → Deploy from a branch → `gh-pages` /
+`(root)`**. The game is then live at `https://<user>.github.io/<repo>/` — a plain
+link anyone can click and play, no terminal needed.
 
 Tests and screenshots:
 

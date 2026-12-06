@@ -13,4 +13,4 @@ wheels/
 highscore.txt
 
 # pygbag web build output
-/build/web/
+/build/
