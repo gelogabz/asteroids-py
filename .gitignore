@@ -14,3 +14,6 @@ highscore.txt
 
 # pygbag web build output
 /build/
+
+# DS Store
+.DS_Store
