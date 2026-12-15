@@ -23,7 +23,7 @@ STAR = (156, 172, 198)     # starfield
 TITLE = "DEEP FIELD"
 
 # --- Ship -----------------------------------------------------------------
-PLAYER_RADIUS = 15
+PLAYER_RADIUS = 20
 PLAYER_TURN_SPEED = 300.0        # degrees per second
 PLAYER_THRUST = 330.0            # pixels per second squared
 PLAYER_REVERSE_SCALE = 0.55

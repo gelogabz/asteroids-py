@@ -24,7 +24,7 @@ class Controls:
 class Player(CircleShape):
     def __init__(self, x, y):
         super().__init__(x, y, constants.PLAYER_RADIUS)
-        self.rotation = -90.0
+        self.rotation = 0.0
         self.shoot_timer = 0.0
         self.invuln_timer = 0.0
         self.blink = 0.0
@@ -33,7 +33,7 @@ class Player(CircleShape):
     def respawn(self, x, y):
         self.position.update(x, y)
         self.velocity.update(0, 0)
-        self.rotation = -90.0
+        self.rotation = 0.0
         self.shoot_timer = 0.0
         self.invuln_timer = constants.PLAYER_INVULN
 
