@@ -12,15 +12,15 @@ import sys
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 
-import pygame  # noqa: E402
+import pygame
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-import constants  # noqa: E402
-from asteroid import Asteroid  # noqa: E402
-from game import GAME_OVER, TITLE, Game  # noqa: E402
-from shot import Shot  # noqa: E402
+import constants
+from asteroid import Asteroid
+from game import GAME_OVER, TITLE, Game
+from shot import Shot
 
 OUT_DIR = os.path.join(ROOT, "docs", "screenshots")
 
@@ -81,7 +81,9 @@ def _scene_game_over():
     game.state = GAME_OVER
     _rock(game, 300, 250, 3, (30, 20))
     _rock(game, 980, 480, 2, (-40, 10))
-    game.particles.burst(game.player.position, constants.CORAL, count=30, speed=(90, 340))
+    game.particles.burst(
+        game.player.position, constants.CORAL, count=30, speed=(90, 340)
+    )
     return game
 
 

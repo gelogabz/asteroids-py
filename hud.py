@@ -55,23 +55,31 @@ def _draw_lives(surface, lives, font):
             (cx - 8, y + 12),
             (cx - 8, y - 4),
         ]
-        pygame.draw.polygon(surface, constants.CYAN if lives <= 1 else constants.INK, points, 2)
+        pygame.draw.polygon(
+            surface, constants.CYAN if lives <= 1 else constants.INK, points, 2
+        )
 
 
 def draw_title(surface, elapsed, high_score):
     fade = min(1.0, elapsed / 0.9)
-    panel = _panel(surface, 620, 380, constants.SCREEN_HEIGHT // 2 + 20, alpha=int(180 * fade))
+    panel = _panel(
+        surface, 620, 380, constants.SCREEN_HEIGHT // 2 + 20, alpha=int(180 * fade)
+    )
 
     title = assets.display_font(96).render(constants.TITLE, True, constants.INK)
     title.set_alpha(int(255 * fade))
     _center(surface, title, panel.top + 96)
 
-    sub = assets.mono_font(20).render("A VECTOR STUDY IN SMALL DEBRIS", True, constants.AMBER)
+    sub = assets.mono_font(20).render(
+        "A VECTOR STUDY IN SMALL DEBRIS", True, constants.AMBER
+    )
     sub.set_alpha(int(255 * fade))
     _center(surface, sub, panel.top + 158)
 
     line = assets.mono_font(19)
-    for i, row in enumerate(("A / D  TURN", "W  THRUST     S  BRAKE", "SPACE  FIRE     ESC  PAUSE")):
+    for i, row in enumerate(
+        ("A / D  TURN", "W  THRUST     S  BRAKE", "SPACE  FIRE     ESC  PAUSE")
+    ):
         rendered = line.render(row, True, constants.MUTED)
         rendered.set_alpha(int(255 * fade))
         _center(surface, rendered, panel.top + 222 + i * 30)
@@ -99,13 +107,25 @@ def draw_wave_banner(surface, wave, elapsed):
 
 def draw_paused(surface):
     _panel(surface, 420, 180, constants.SCREEN_HEIGHT // 2)
-    _center(surface, assets.display_font(72).render("PAUSED", True, constants.INK), constants.SCREEN_HEIGHT // 2 - 20)
-    _center(surface, assets.mono_font(18).render("PRESS ESC TO RESUME", True, constants.MUTED), constants.SCREEN_HEIGHT // 2 + 44)
+    _center(
+        surface,
+        assets.display_font(72).render("PAUSED", True, constants.INK),
+        constants.SCREEN_HEIGHT // 2 - 20,
+    )
+    _center(
+        surface,
+        assets.mono_font(18).render("PRESS ESC TO RESUME", True, constants.MUTED),
+        constants.SCREEN_HEIGHT // 2 + 44,
+    )
 
 
 def draw_game_over(surface, score, high_score, is_best):
     _panel(surface, 620, 320, constants.SCREEN_HEIGHT // 2)
-    _center(surface, assets.display_font(78).render("GAME OVER", True, constants.CORAL), constants.SCREEN_HEIGHT // 2 - 92)
+    _center(
+        surface,
+        assets.display_font(78).render("GAME OVER", True, constants.CORAL),
+        constants.SCREEN_HEIGHT // 2 - 92,
+    )
 
     score_line = assets.mono_font(34).render(f"SCORE {score:05d}", True, constants.INK)
     _center(surface, score_line, constants.SCREEN_HEIGHT // 2 - 10)
@@ -113,9 +133,13 @@ def draw_game_over(surface, score, high_score, is_best):
     if is_best:
         note = assets.mono_font(20).render("NEW BEST", True, constants.AMBER)
     else:
-        note = assets.mono_font(20).render(f"BEST {high_score:05d}", True, constants.MUTED)
+        note = assets.mono_font(20).render(
+            f"BEST {high_score:05d}", True, constants.MUTED
+        )
     _center(surface, note, constants.SCREEN_HEIGHT // 2 + 40)
 
     if int(pygame.time.get_ticks() / 500) % 2 == 0:
-        prompt = assets.display_font(28).render("PRESS SPACE TO FLY AGAIN", True, constants.CYAN)
+        prompt = assets.display_font(28).render(
+            "PRESS SPACE TO FLY AGAIN", True, constants.CYAN
+        )
         _center(surface, prompt, constants.SCREEN_HEIGHT // 2 + 104)

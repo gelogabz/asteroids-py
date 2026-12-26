@@ -11,16 +11,16 @@ import unittest
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 
-import pygame  # noqa: E402
+import pygame
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import constants  # noqa: E402
-from asteroid import Asteroid  # noqa: E402
-from asteroidfield import spawn_rate_for_wave  # noqa: E402
-from circleshape import CircleShape  # noqa: E402
-from player import Controls, Player  # noqa: E402
-from shot import Shot  # noqa: E402
+import constants
+from asteroid import Asteroid
+from asteroidfield import spawn_rate_for_wave
+from circleshape import CircleShape
+from player import Controls, Player
+from shot import Shot
 
 
 class TestCollision(unittest.TestCase):
@@ -42,7 +42,9 @@ class TestAsteroidSplit(unittest.TestCase):
         rock.velocity = pygame.Vector2(10, 0)
         children = rock.split()
         self.assertEqual(len(children), 2)
-        self.assertTrue(all(child.radius == constants.ASTEROID_MIN_RADIUS * 2 for child in children))
+        self.assertTrue(
+            all(child.radius == constants.ASTEROID_MIN_RADIUS * 2 for child in children)
+        )
         self.assertTrue(all(child.velocity.length() > 10 for child in children))
 
     def test_smallest_rock_vanishes(self):

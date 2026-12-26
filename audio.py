@@ -35,17 +35,19 @@ def init():
             path = os.path.join(assets.SFX_DIR, filename)
             if os.path.isfile(path):
                 _loaded[name] = pygame_mixer_sound(path)
-    except Exception:
+    except Exception:  # noqa: BLE001 — audio is best-effort; never crash the game
         _muted = True
 
 
 def pygame_audio_ready():
     import pygame
+
     return pygame.mixer.get_init() is not None
 
 
 def pygame_mixer_sound(path):
     import pygame
+
     return pygame.mixer.Sound(path)
 
 

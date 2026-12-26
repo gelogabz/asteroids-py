@@ -120,7 +120,9 @@ class Game:
 
     def _update_playing(self, dt):
         self.player.update(dt, self._controls(), self.shots, self.particles)
-        self.field.update(dt, self.wave, self.asteroids, speed_scale=1.0 + (self.wave - 1) * 0.06)
+        self.field.update(
+            dt, self.wave, self.asteroids, speed_scale=1.0 + (self.wave - 1) * 0.06
+        )
 
         for shot in self.shots:
             shot.update(dt)
@@ -137,7 +139,9 @@ class Game:
                 if not asteroid.collides_with(shot):
                     continue
                 shot.kill()
-                self.particles.burst(asteroid.position, asteroid.color, count=10 + asteroid.kind * 4)
+                self.particles.burst(
+                    asteroid.position, asteroid.color, count=10 + asteroid.kind * 4
+                )
                 self.score += constants.SCORE_BY_KIND.get(asteroid.kind, 0)
                 self._shake(3.0 if asteroid.kind >= 3 else 2.0)
                 audio.play("boom_small" if asteroid.kind <= 1 else "boom_large", 0.5)
@@ -150,7 +154,9 @@ class Game:
         for asteroid in self.asteroids:
             if not self.player.collides_with(asteroid):
                 continue
-            self.particles.burst(self.player.position, constants.CORAL, count=26, speed=(90.0, 320.0))
+            self.particles.burst(
+                self.player.position, constants.CORAL, count=26, speed=(90.0, 320.0)
+            )
             self._shake(9.0)
             self.lives -= 1
             audio.play("boom_large", 0.8)
@@ -166,7 +172,9 @@ class Game:
             self.clear_timer -= dt
             if self.clear_timer <= 0.0:
                 self.pending_wave = False
-                self.field.start_wave(self.wave, self.asteroids, speed_scale=1.0 + (self.wave - 1) * 0.06)
+                self.field.start_wave(
+                    self.wave, self.asteroids, speed_scale=1.0 + (self.wave - 1) * 0.06
+                )
             return
         if not self.asteroids:
             self.wave += 1
@@ -194,18 +202,27 @@ class Game:
             return
         hud.draw_hud(self.canvas, self.score, self.lives, self.wave, self.high_score)
         if self.pending_wave:
-            hud.draw_wave_banner(self.canvas, self.wave, constants.WAVE_CLEAR_DELAY - self.clear_timer)
+            hud.draw_wave_banner(
+                self.canvas, self.wave, constants.WAVE_CLEAR_DELAY - self.clear_timer
+            )
         if self.state == PAUSED:
             hud.draw_paused(self.canvas)
         elif self.state == GAME_OVER:
-            hud.draw_game_over(self.canvas, self.score, self.high_score,
-                               is_best=self.score >= self.high_score)
+            hud.draw_game_over(
+                self.canvas,
+                self.score,
+                self.high_score,
+                is_best=self.score >= self.high_score,
+            )
 
     def _blit_canvas(self):
         offset = (0, 0)
         if self.shake_timer > 0.0:
             magnitude = self._shake_magnitude * (self.shake_timer / 0.3)
-            offset = (random.uniform(-magnitude, magnitude), random.uniform(-magnitude, magnitude))
+            offset = (
+                random.uniform(-magnitude, magnitude),
+                random.uniform(-magnitude, magnitude),
+            )
         self.surface.fill(constants.BG_BOTTOM)
         self.surface.blit(self.canvas, offset)
 

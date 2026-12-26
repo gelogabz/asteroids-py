@@ -9,10 +9,32 @@ from asteroid import Asteroid
 
 # Each edge as a (unit inward direction, position-from-fraction) pair.
 _EDGES = (
-    (pygame.Vector2(1, 0), lambda f: pygame.Vector2(-constants.ASTEROID_MAX_RADIUS, f * constants.SCREEN_HEIGHT)),
-    (pygame.Vector2(-1, 0), lambda f: pygame.Vector2(constants.SCREEN_WIDTH + constants.ASTEROID_MAX_RADIUS, f * constants.SCREEN_HEIGHT)),
-    (pygame.Vector2(0, 1), lambda f: pygame.Vector2(f * constants.SCREEN_WIDTH, -constants.ASTEROID_MAX_RADIUS)),
-    (pygame.Vector2(0, -1), lambda f: pygame.Vector2(f * constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT + constants.ASTEROID_MAX_RADIUS)),
+    (
+        pygame.Vector2(1, 0),
+        lambda f: pygame.Vector2(
+            -constants.ASTEROID_MAX_RADIUS, f * constants.SCREEN_HEIGHT
+        ),
+    ),
+    (
+        pygame.Vector2(-1, 0),
+        lambda f: pygame.Vector2(
+            constants.SCREEN_WIDTH + constants.ASTEROID_MAX_RADIUS,
+            f * constants.SCREEN_HEIGHT,
+        ),
+    ),
+    (
+        pygame.Vector2(0, 1),
+        lambda f: pygame.Vector2(
+            f * constants.SCREEN_WIDTH, -constants.ASTEROID_MAX_RADIUS
+        ),
+    ),
+    (
+        pygame.Vector2(0, -1),
+        lambda f: pygame.Vector2(
+            f * constants.SCREEN_WIDTH,
+            constants.SCREEN_HEIGHT + constants.ASTEROID_MAX_RADIUS,
+        ),
+    ),
 )
 
 
@@ -24,8 +46,10 @@ def spawn_rate_for_wave(wave):
 class AsteroidField(pygame.sprite.Sprite):
     """Spawns a burst at the start of a wave, then trickles new rocks in."""
 
+    containers: tuple[pygame.sprite.AbstractGroup, ...] = ()
+
     def __init__(self):
-        super().__init__(getattr(self, "containers", ()))
+        super().__init__(*self.containers)
         self.spawn_timer = 0.0
 
     def start_wave(self, wave, asteroids_group, count=None, speed_scale=1.0):
@@ -44,10 +68,15 @@ class AsteroidField(pygame.sprite.Sprite):
 
     def _spawn_random(self, speed_scale):
         edge, position_of = random.choice(_EDGES)
-        speed = random.uniform(constants.ASTEROID_SPEED_MIN, constants.ASTEROID_SPEED_MAX) * speed_scale
+        speed = (
+            random.uniform(constants.ASTEROID_SPEED_MIN, constants.ASTEROID_SPEED_MAX)
+            * speed_scale
+        )
         velocity = edge.rotate(random.uniform(-30.0, 30.0)) * speed
         position = position_of(random.uniform(0.0, 1.0))
-        radius = constants.ASTEROID_MIN_RADIUS * random.randint(1, constants.ASTEROID_KINDS)
+        radius = constants.ASTEROID_MIN_RADIUS * random.randint(
+            1, constants.ASTEROID_KINDS
+        )
         asteroid = Asteroid(position.x, position.y, radius)
         asteroid.velocity = velocity
         return asteroid

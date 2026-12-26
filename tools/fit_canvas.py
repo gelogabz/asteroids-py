@@ -54,7 +54,7 @@ def fit(path):
     html = path.read_text(encoding="utf-8")
     if "</head>" not in html:
         raise SystemExit(f"no </head> in {path} — is this a pygbag build?")
-    html = _BLOCK.sub("\n", html)                 # drop any previous override
+    html = _BLOCK.sub("\n", html)  # drop any previous override
     html = html.replace("</head>", STYLE + "</head>", 1)
     path.write_text(html, encoding="utf-8")
     print(f"fitted canvas in {path}")

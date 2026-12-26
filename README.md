@@ -22,21 +22,21 @@ Rocks are drawn as irregular line polygons, not circles, and spin as they drift.
 
 ## Stack
 
-| Layer | Choice |
-|---|---|
-| Language | Python 3.13 |
-| Runtime | pygame 2.6 (desktop), pygbag 0.9 → CPython 3.12 / WebAssembly (browser) |
-| Type | Marcellus (titles), JetBrains Mono (telemetry) — both OFL, bundled |
-| Sound | Six generated Ogg/Opus effects (`tools/make_sfx.py`) |
-| Tests | `unittest` — 10 tests |
-| Tooling | uv for the environment, ffmpeg for audio encoding |
+| Layer    | Choice                                                                  |
+| -------- | ----------------------------------------------------------------------- |
+| Language | Python 3.13                                                             |
+| Runtime  | pygame 2.6 (desktop), pygbag 0.9 → CPython 3.12 / WebAssembly (browser) |
+| Type     | Marcellus (titles), JetBrains Mono (telemetry) — both OFL, bundled      |
+| Sound    | Six generated Ogg/Opus effects (`tools/make_sfx.py`)                    |
+| Tests    | `unittest` — 10 tests                                                   |
+| Tooling  | uv for the environment, ffmpeg for audio encoding                       |
 
 ## Screenshots
 
-| | |
-|---|---|
+|                                      |                                              |
+| ------------------------------------ | -------------------------------------------- |
 | ![Title](docs/screenshots/title.png) | ![Game over](docs/screenshots/game-over.png) |
-| Title card, over the live starfield | End of a run, with the best score |
+| Title card, over the live starfield  | End of a run, with the best score            |
 
 The same build, running in a browser from the WebAssembly bundle:
 
@@ -44,7 +44,7 @@ The same build, running in a browser from the WebAssembly bundle:
 
 ## Design notes
 
-The direction is a *celestial plot*: the object lines of an arcade cabinet drawn
+The direction is a _celestial plot_: the object lines of an arcade cabinet drawn
 by a plotter, on a graded deep field rather than flat black. One idea carries the
 look — the parallax starfield behind everything — and the rest stays quiet: thin
 outlines, no fills, no glow filters.

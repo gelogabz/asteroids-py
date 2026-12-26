@@ -10,9 +10,13 @@ class CircleShape(pygame.sprite.Sprite):
     maths cheap. Subclasses provide their own ``draw`` and ``update``.
     """
 
+    containers: tuple[pygame.sprite.AbstractGroup, ...] = ()
+    position: pygame.Vector2
+    velocity: pygame.Vector2
+    radius: float
+
     def __init__(self, x, y, radius):
-        containers = getattr(self, "containers", ())
-        super().__init__(*containers)
+        super().__init__(*self.containers)
         self.position = pygame.Vector2(x, y)
         self.velocity = pygame.Vector2(0, 0)
         self.radius = radius

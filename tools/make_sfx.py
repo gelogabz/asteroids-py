@@ -16,7 +16,9 @@ import tempfile
 import wave
 
 SR = 44100
-OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "sfx")
+OUT_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "sfx"
+)
 
 
 def _envelope(i, n, attack=0.01, release=0.6):
@@ -53,7 +55,10 @@ def noise(seconds, release=5.0, smoothing=0.35, seed=1):
 
 def tone(freq, seconds, release=2.5):
     n = int(SR * seconds)
-    return [math.sin(2 * math.pi * freq * i / SR) * math.exp(-release * i / n) for i in range(n)]
+    return [
+        math.sin(2 * math.pi * freq * i / SR) * math.exp(-release * i / n)
+        for i in range(n)
+    ]
 
 
 def sequence(*chunks):
@@ -91,14 +96,29 @@ def encode_ogg(wav_path, ogg_path):
         ["-c:a", "libvorbis"],
         ["-c:a", "vorbis", "-strict", "-2"],
     )
+    last_error = b""
     for codec in attempts:
         result = subprocess.run(
-            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", wav_path, *codec, ogg_path],
+            [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                wav_path,
+                *codec,
+                ogg_path,
+            ],
+            check=False,
             capture_output=True,
         )
         if result.returncode == 0 and os.path.getsize(ogg_path) > 0:
             return
-    raise RuntimeError(f"could not encode {wav_path}: {result.stderr.decode(errors='replace')}")
+        last_error = result.stderr
+    raise RuntimeError(
+        f"could not encode {wav_path}: {last_error.decode(errors='replace')}"
+    )
 
 
 def main():
@@ -109,7 +129,9 @@ def main():
         "boom_small": noise(0.22, release=8.0, smoothing=0.45, seed=3),
         "thrust": noise(0.16, release=6.0, smoothing=0.7, seed=11),
         "wave": sequence(tone(659, 0.22, 3.0), tone(988, 0.34, 2.5)),
-        "game_over": sequence(tone(392, 0.28, 1.2), tone(294, 0.28, 1.2), tone(196, 0.6, 1.0)),
+        "game_over": sequence(
+            tone(392, 0.28, 1.2), tone(294, 0.28, 1.2), tone(196, 0.6, 1.0)
+        ),
     }
     for name, samples in effects.items():
         with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:

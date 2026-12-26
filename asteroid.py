@@ -14,9 +14,16 @@ _COLOR_BY_KIND = {1: constants.CYAN, 2: constants.AMBER, 3: constants.INK}
 class Asteroid(CircleShape):
     def __init__(self, x, y, radius):
         super().__init__(x, y, radius)
-        self.kind = max(1, min(constants.ASTEROID_KINDS, round(radius / constants.ASTEROID_MIN_RADIUS)))
+        self.kind = max(
+            1,
+            min(
+                constants.ASTEROID_KINDS, round(radius / constants.ASTEROID_MIN_RADIUS)
+            ),
+        )
         self.rotation = random.uniform(0.0, 360.0)
-        self.spin = random.uniform(-constants.ASTEROID_SPIN_MAX, constants.ASTEROID_SPIN_MAX)
+        self.spin = random.uniform(
+            -constants.ASTEROID_SPIN_MAX, constants.ASTEROID_SPIN_MAX
+        )
         self._vertices = self._make_vertices()
 
     @property
@@ -29,7 +36,9 @@ class Asteroid(CircleShape):
         for i in range(count):
             angle = (math.tau / count) * i
             jitter = random.uniform(0.76, 1.12)
-            vertices.append(pygame.Vector2(math.cos(angle), math.sin(angle)) * self.radius * jitter)
+            vertices.append(
+                pygame.Vector2(math.cos(angle), math.sin(angle)) * self.radius * jitter
+            )
         return vertices
 
     def update(self, dt):
@@ -52,5 +61,7 @@ class Asteroid(CircleShape):
         return children
 
     def draw(self, surface):
-        points = [self.position + vertex.rotate(self.rotation) for vertex in self._vertices]
+        points = [
+            self.position + vertex.rotate(self.rotation) for vertex in self._vertices
+        ]
         pygame.draw.polygon(surface, self.color, points, 2)

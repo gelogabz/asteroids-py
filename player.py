@@ -45,7 +45,9 @@ class Player(CircleShape):
         return pygame.Vector2(0, -1).rotate(self.rotation)
 
     # -- simulation --------------------------------------------------------
-    def update(self, dt, controls, shots, particles, active=True):
+    # Extra collaborators are optional so this override stays arity-compatible
+    # with CircleShape.update(dt); callers pass them explicitly.
+    def update(self, dt, controls=None, shots=None, particles=None, active=True):
         self.shoot_timer = max(0.0, self.shoot_timer - dt)
         self.invuln_timer = max(0.0, self.invuln_timer - dt)
         self.blink = (self.blink + dt) % 0.5
@@ -67,11 +69,13 @@ class Player(CircleShape):
             self.velocity += forward * constants.PLAYER_THRUST * dt
             particles.thrust(self.position, forward)
         if controls.reverse:
-            self.velocity -= forward * constants.PLAYER_THRUST * constants.PLAYER_REVERSE_SCALE * dt
+            self.velocity -= (
+                forward * constants.PLAYER_THRUST * constants.PLAYER_REVERSE_SCALE * dt
+            )
 
         if self.velocity.length() > constants.PLAYER_MAX_SPEED:
             self.velocity.scale_to_length(constants.PLAYER_MAX_SPEED)
-        self.velocity *= constants.PLAYER_DRAG ** dt
+        self.velocity *= constants.PLAYER_DRAG**dt
 
         if controls.fire:
             self._shoot(shots)

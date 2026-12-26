@@ -29,15 +29,17 @@ class Starfield:
         self.height = height
         self.stars = []
         for _ in range(count):
-            depth, size, brightness = random.choice(self.LAYERS)
-            self.stars.append({
-                "x": random.uniform(0, width),
-                "y": random.uniform(0, height),
-                "depth": depth,
-                "size": size,
-                "phase": random.uniform(0, 6.28),
-                "speed": random.uniform(0.6, 1.4),
-            })
+            depth, size, _brightness = random.choice(self.LAYERS)
+            self.stars.append(
+                {
+                    "x": random.uniform(0, width),
+                    "y": random.uniform(0, height),
+                    "depth": depth,
+                    "size": size,
+                    "phase": random.uniform(0, 6.28),
+                    "speed": random.uniform(0.6, 1.4),
+                }
+            )
 
     def update(self, dt, scroll):
         for star in self.stars:
@@ -49,12 +51,15 @@ class Starfield:
 
     def draw(self, surface, t):
         import math
+
         for star in self.stars:
             twinkle = 0.55 + 0.45 * math.sin(star["phase"])
             value = int(constants.STAR[0] * star["depth"] * twinkle + 40)
             value = max(20, min(255, value))
             color = (value, int(value * 1.05), int(value * 1.2))
-            pygame.draw.circle(surface, color, (round(star["x"]), round(star["y"])), star["size"])
+            pygame.draw.circle(
+                surface, color, (round(star["x"]), round(star["y"])), star["size"]
+            )
 
 
 class Background:
